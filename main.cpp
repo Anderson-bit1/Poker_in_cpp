@@ -44,9 +44,11 @@ void shuffleDeck(Deck& deck) {
 //};
 
 struct player{
+    bool in_game; // if they folded or not
+    bool all_in;
     int player_id; 
     std::vector<Card> hand;
-    int chips;
+    int chips; // operate based off one chip  is a dollar for now
 };
 
 void deal(Deck& game_deck, player& p){
@@ -54,6 +56,32 @@ void deal(Deck& game_deck, player& p){
     game_deck.pop_back();
     p.hand.push_back(c);
 } 
+
+void bet(player& p){ 
+// beginner version for terminal later will have frontend
+//ASSUMING PROPER INPUTS FOR NOW
+
+    if(!p.in_game)
+        return; 
+    
+    std::cout << "Enter bet by typeing etheir Raise or Call (anything else to fold):" << std::endl;
+
+    std::string choice;
+    int bet;
+    std::getline(std::cin, choice);
+
+    if(choice == "Raise" || choice == "Call")
+        std::cin >> bet; 
+    else
+        p.in_game = false;
+
+    if(bet == p.chips) 
+        p.all_in = true;
+
+        //side pot check handling/ check 
+
+
+}
 
 void poker_game(int players = 5){
     Deck game_deck = createDeck();
@@ -63,6 +91,9 @@ void poker_game(int players = 5){
         for(int i = 0; i < players; i++)
             deal(i)
     }
+
+    for(int i = 0; i < players; i++)
+        bet(i)
     
     
 
